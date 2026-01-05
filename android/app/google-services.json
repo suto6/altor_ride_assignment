@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "404787332424",
+    "project_id": "activelifeassignment",
+    "storage_bucket": "activelifeassignment.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:404787332424:android:54c59840e058507fff5f7d",
+        "android_client_info": {
+          "package_name": "com.example.altor_ride_assignment"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "404787332424-vk869ni5jt1fqea9dbt3a10nbmogpg02.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.altor_ride_assignment",
+            "certificate_hash": "6a0ceb3558a8e9c364d6ba0f69c7ea7220364a97"
+          }
+        },
+        {
+          "client_id": "404787332424-p8655f79u7b9sjq8pivasncu1dkbesvd.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCkBg4FbGxYMn4w4ER6sQUU_7zaKCR1kYE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "404787332424-p8655f79u7b9sjq8pivasncu1dkbesvd.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "404787332424-jeke58mtr2r1h12kg9rpvn65l6gdavr5.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.altorRideAssignment"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
