@@ -28,19 +28,19 @@ class ActiveLifeApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: AuthScreen(),
-      // home: StreamBuilder<User?>(
-      //   // Listens to Firebase Auth state changes
-      //   stream: FirebaseAuth.instance.authStateChanges(),
-      //   builder: (context, snapshot) {
-      //     // If the snapshot has data, the user is logged in
-      //     if (snapshot.hasData) {
-      //       return const HomeScreen();
-      //     }
-      //     // Otherwise, show the Auth/Login screen
-      //     return const AuthScreen();
-      //   },
-      // ),
+      // home: AuthScreen(),
+      home: StreamBuilder<User?>(
+        // Listens to Firebase Auth state changes
+        stream: FirebaseAuth.instance.authStateChanges(),
+        builder: (context, snapshot) {
+          // If the snapshot has data, the user is logged in
+          if (snapshot.hasData) {
+            return const HomeScreen();
+          }
+          // Otherwise, show the Auth/Login screen
+          return const AuthScreen();
+        },
+      ),
     );
   }
 }
