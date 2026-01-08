@@ -1,7 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'features/auth_screen.dart';
+import 'auth/screen/auth_screen.dart';
 import 'firebase_options.dart';
 import 'home.dart';
 
@@ -28,18 +28,19 @@ class ActiveLifeApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: StreamBuilder<User?>(
-        // Listens to Firebase Auth state changes
-        stream: FirebaseAuth.instance.authStateChanges(),
-        builder: (context, snapshot) {
-          // If the snapshot has data, the user is logged in
-          if (snapshot.hasData) {
-            return const HomeScreen();
-          }
-          // Otherwise, show the Auth/Login screen
-          return const AuthScreen();
-        },
-      ),
+      home: AuthScreen(),
+      // home: StreamBuilder<User?>(
+      //   // Listens to Firebase Auth state changes
+      //   stream: FirebaseAuth.instance.authStateChanges(),
+      //   builder: (context, snapshot) {
+      //     // If the snapshot has data, the user is logged in
+      //     if (snapshot.hasData) {
+      //       return const HomeScreen();
+      //     }
+      //     // Otherwise, show the Auth/Login screen
+      //     return const AuthScreen();
+      //   },
+      // ),
     );
   }
 }
