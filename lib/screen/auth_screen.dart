@@ -14,7 +14,6 @@ class AuthScreen extends StatefulWidget {
 }
 
 class _AuthScreenState extends State<AuthScreen> {
-  // Use the service instance to keep logic centralized
   bool _isLoading = false;
 
   Future<void> _signInWithGoogle() async{

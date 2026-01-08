@@ -11,7 +11,6 @@ class GoogleSignInService {
   static Future<void> initSignIn() async {
     if (!isInitialize) {
       await _googleSignIn.initialize(
-        // serverClientId: '404787332424-p8655f79u7b9sjq8pivasncu1dkbesvd.apps.googleusercontent.com',
         serverClientId:
             '404787332424-p8655f79u7b9sjq8pivasncu1dkbesvd.apps.googleusercontent.com',
       );

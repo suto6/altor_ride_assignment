@@ -14,7 +14,6 @@ class MainDrawer extends StatelessWidget {
       backgroundColor: const Color(0xFF1B2631),
       child: Column(
         children: [
-          // Header with User Profile Info
           UserAccountsDrawerHeader(
             decoration: const BoxDecoration(
               color: Color(0xFF17202A),
@@ -39,12 +38,11 @@ class MainDrawer extends StatelessWidget {
             ),
           ),
 
-          // Navigation Links
           _drawerItem(
             icon: Icons.history,
             text: "Activity History",
             onTap: () {
-              Navigator.pop(context); // Close drawer
+              Navigator.pop(context); 
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (context) => const HistoryScreen()),
@@ -57,11 +55,10 @@ class MainDrawer extends StatelessWidget {
             text: "Profile Settings",
             onTap: () {
               Navigator.pop(context);
-              // Add Profile Page navigation here
             },
           ),
 
-          const Spacer(), // Pushes logout to the bottom
+          const Spacer(), 
           
           const Divider(color: Colors.white10),
           
@@ -71,7 +68,6 @@ class MainDrawer extends StatelessWidget {
             textColor: Colors.redAccent,
             onTap: () async {
               await FirebaseAuth.instance.signOut();
-              // Navigation back to Auth screen is usually handled by the Auth stream in main.dart
             },
           ),
           const SizedBox(height: 20),

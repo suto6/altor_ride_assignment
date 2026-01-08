@@ -52,7 +52,6 @@ class HistoryScreen extends StatelessWidget {
                   ),
                   itemCount: box.length,
                   itemBuilder: (context, index) {
-                    // Hive stores items by index; get the map data
                     final trip = box.getAt(index);
                     return JourneyCard(trip: trip);
                   },
