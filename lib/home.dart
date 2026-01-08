@@ -7,6 +7,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:permission_handler/permission_handler.dart'; // Add this package to pubspec
 import 'widgets/activity_status.dart';
 import 'widgets/detory_panel.dart';
+import 'widgets/theme_toggle.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -15,13 +16,15 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  // Persistence Variables (These don't reset until you hit 'Reset')
   bool _isTracking = false;
   Timer? _timer;
   int _secondsElapsed = 0;
   double _totalDistance = 0.0; 
   double _currentSpeed = 0.0;
   String _detectedActivity = "STILL";
+
+  bool _isDarkMode = true;
+  final String _darkMapStyle = '''[{"elementType":"geometry","stylers":[{"color":"#242f3e"}]},{"elementType":"labels.text.fill","stylers":[{"color":"#746855"}]},{"elementType":"labels.text.stroke","stylers":[{"color":"#242f3e"}]}]''';
   
   List<LatLng> _routePoints = [];
   Set<Marker> _markers = {};
@@ -73,6 +76,10 @@ class _HomeScreenState extends State<HomeScreen> {
           _lastPosition!.latitude, _lastPosition!.longitude,
           position.latitude, position.longitude,
         );
+        if (distanceBetween > 1.2) {
+          _totalDistance += distanceBetween;
+          _routePoints.add(currentPos);
+        }
         _totalDistance += distanceBetween;
         _routePoints.add(currentPos);
       }
@@ -122,31 +129,47 @@ class _HomeScreenState extends State<HomeScreen> {
         children: [
           GoogleMap(
             initialCameraPosition: const CameraPosition(target: LatLng(23.17, 88.59), zoom: 20.0),
-            onMapCreated: (c) => _mapController = c,
+            onMapCreated: (c) {
+              _mapController = c;
+              if (_isDarkMode) _mapController!.setMapStyle(_darkMapStyle);
+            },
             myLocationEnabled: true,
             markers: _markers,
             polylines: {
-              Polyline(
-                polylineId: const PolylineId("path"), 
-                points: _routePoints, 
-                color: Colors.cyanAccent, 
-                width: 8,
-                jointType: JointType.round,
-              ),
+              Polyline(polylineId: const PolylineId("path"), points: _routePoints, color: Colors.cyanAccent, width: 8, jointType: JointType.round),
             },
           ),
+          
+          // TOP UI SECTION
           Positioned(
-            top: 50,
-            left: 20,
-            right: 20,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            top: 50, left: 20, right: 20,
+            child: Column(
               children: [
-                CircleAvatar(backgroundImage: NetworkImage(FirebaseAuth.instance.currentUser?.photoURL ?? '')),
-                ActivityStatus(activity: _detectedActivity),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    CircleAvatar(backgroundImage: NetworkImage(FirebaseAuth.instance.currentUser?.photoURL ?? '')),
+                    // NEW THEME TOGGLE
+                    ThemeToggle(
+                      isDarkMode: _isDarkMode, 
+                      onThemeChanged: (val) {
+                        setState(() => _isDarkMode = val);
+                        _mapController?.setMapStyle(val ? _darkMapStyle : "[]");
+                      }
+                    ),
+                    ActivityStatus(activity: _detectedActivity),
+                  ],
+                ),
+                const SizedBox(height: 15),
+                // NEW MANUAL ACTIVITY PICKER
+                ManualActivityPicker(
+                  currentStatus: _detectedActivity, 
+                  onActivitySelected: (act) => setState(() => _detectedActivity = act),
+                ),
               ],
             ),
           ),
+
           Align(
             alignment: Alignment.bottomCenter,
             child: DetoryPanel(
@@ -156,11 +179,12 @@ class _HomeScreenState extends State<HomeScreen> {
               speed: "${_currentSpeed.toStringAsFixed(1)} km/h",
               pace: "${pace.toStringAsFixed(1)} m/k",
               onToggle: _isTracking ? _pauseTracking : _startTracking,
-              onReset: _resetTracking, // NEW RESET BUTTON ACTION
+              onReset: _resetTracking,
             ),
           )
         ],
       ),
     );
   }
+
 }

@@ -35,3 +35,33 @@ class ActivityStatus extends StatelessWidget {
     );
   }
 }
+
+class ManualActivityPicker extends StatelessWidget {
+  final String currentStatus;
+  final Function(String) onActivitySelected;
+
+  const ManualActivityPicker({super.key, required this.currentStatus, required this.onActivitySelected});
+
+  @override
+  Widget build(BuildContext context) {
+    List<String> activities = ["WALKING", "CYCLING", "DRIVING", "RUNNING"];
+    
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: activities.map((activity) {
+          bool isSelected = currentStatus == activity;
+          return Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            child: ActionChip(
+              backgroundColor: isSelected ? Colors.cyanAccent : Colors.black45,
+              label: Text(activity, 
+                style: TextStyle(color: isSelected ? Colors.black : Colors.white, fontSize: 11)),
+              onPressed: () => onActivitySelected(activity),
+            ),
+          );
+        }).toList(),
+      ),
+    );
+  }
+}
