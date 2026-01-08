@@ -8,17 +8,12 @@ import 'firebase_options.dart';
 import 'screen/home.dart';
 
 void main() async {
-  // Ensure the framework is ready
-  WidgetsFlutterBinding.ensureInitialized(); 
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
   
-  try {
-    await Firebase.initializeApp(
-      options: DefaultFirebaseOptions.currentPlatform,
-    );
-    await Hive.initFlutter();
-  } catch (e) {
-    debugPrint("Firebase init error: $e");
-  }
+  await Hive.initFlutter();
+  // THIS IS THE MISSING LINE
+  await Hive.openBox("offline_trips"); 
   
   runApp(const ActiveLifeApp());
 }

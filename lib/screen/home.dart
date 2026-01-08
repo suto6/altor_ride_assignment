@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:flutter_activity_recognition/flutter_activity_recognition.dart';
+import 'package:hive/hive.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../models/trip.dart';
@@ -142,34 +143,46 @@ class _HomeScreenState extends State<HomeScreen> {
 
   // THIS IS THE SAVE FUNCTION (Triggered by Reset Button)
   void _saveAndReset() async {
-    _pauseTracking();
+  _pauseTracking();
+var box = await Hive.openBox("offline_trips");
+  if (_totalDistance > 0.1) {
+    // Save as a Map so the History Page can read it easily without TypeAdapters
+    final Map<String, dynamic> tripData = {
+      'id': DateTime.now().millisecondsSinceEpoch.toString(),
+      'distance': _totalDistance.toStringAsFixed(0),
+      'duration': _secondsElapsed,
+      'activity': _detectedActivity,
+      'timestamp': DateTime.now().toIso8601String(),
+    };
 
-    if (_totalDistance > 1) { // Only save if user actually moved
-      final newTrip = Trip(
-        id: DateTime.now().millisecondsSinceEpoch.toString(),
-        distance: _totalDistance,
-        duration: _secondsElapsed,
-        activity: _detectedActivity,
-        timestamp: DateTime.now(),
-      );
+    // final box = Hive.box("offline_trips");
+    await box.add(tripData); // Saving a simple Map
+    
+    // Optional: Also sync the Trip object to Firestore
+    _syncService.syncDataWithCloud(); 
 
-      await _syncService.saveTripLocally(newTrip);
-      
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text("Journey Saved to Archive!")),
+    );
+  } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Journey Saved to Archive!")),
+        const SnackBar(content: Text("No movement detected to save.")),
       );
     }
 
-    setState(() {
-      _totalDistance = 0.0;
-      _secondsElapsed = 0;
-      _routePoints.clear();
-      _markers.clear();
-      _lastPosition = null;
-      _detectedActivity = "STILL";
-    });
-  }
-
+  _resetTracking(); // Clear the UI
+}
+void _resetTracking() {
+  _pauseTracking(); // Stop timers and GPS
+  setState(() {
+    _totalDistance = 0.0;
+    _secondsElapsed = 0;
+    _routePoints.clear();
+    _markers.clear();
+    _lastPosition = null;
+    _detectedActivity = "STILL";
+  });
+}
   @override
   Widget build(BuildContext context) {
     // Current: Meters | Commented: Kilometers
