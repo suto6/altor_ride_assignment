@@ -1,10 +1,10 @@
 import 'package:altor_ride_assignment/services/google_auth.dart';
-import 'package:altor_ride_assignment/home.dart';
-import 'package:altor_ride_assignment/route.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import '../services/route.dart';
 import '../utilis/app_theme.dart';
 import '../utilis/snakebar.dart';
+import 'home.dart';
 
 class AuthScreen extends StatefulWidget {
   const AuthScreen({super.key});

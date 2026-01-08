@@ -96,7 +96,7 @@ class DetoryPanel extends StatelessWidget {
             children: [
               _statItem("SPEED", speed),
               _statItem("PACE", pace),
-              _statItem("GOAL", "85%"),
+              _statItem("ACTIVITY", currentActivity),
             ],
           ),
         ],
